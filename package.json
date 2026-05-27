@@ -1,0 +1,52 @@
+{
+  "name": "boardie",
+  "productName": "Boardie",
+  "version": "1.0.0",
+  "description": "A space-inspired visual planning canvas for ideas, projects and presentations.",
+  "main": "main.js",
+  "author": "Falan Studios",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64",
+    "portable": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.falanstudios.boardie",
+    "productName": "Boardie",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "Boardie.html",
+      "main.js",
+      "preload.js",
+      "package.json",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Boardie",
+      "uninstallDisplayName": "Boardie"
+    }
+  },
+  "devDependencies": {
+    "electron": "^42.3.0",
+    "electron-builder": "^26.8.1"
+  }
+}
